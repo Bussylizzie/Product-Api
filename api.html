@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: grid;
+            place-items: center;
+        }
+
+        .allProducts    {
+            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap:10px;
+            justify-content: center;
+            
+        }
+
+        .allProducts  > div   {
+            width: 170px;
+            height: max-content;
+            border-radius: 5px;
+            box-shadow:0 0 1px ;
+            padding: 5px;
+        }
+
+        .allProducts  > div > img   {
+            width: 60%;
+            height: 90px;
+        }
+
+        .allProducts  > div > h3   {
+            font-size: 10px;
+            
+        }
+
+        .price  {
+            font-size: 17px;
+            font-weight: 700;
+            color:gold;
+        }
+
+        .addCart  {
+            border-radius: 10px;
+            border:0;
+            width: 120px;
+            padding-block: 6px;
+            color: #fff;
+            background:gold;
+        }
+
+        .discount{
+            font-size: 10px;
+            font-weight: 400;
+            color:#ff3c00;
+        }
+        .discount::before{
+            content:'   ';
+        }
+    </style>
+</head>
+<body>
+
+    <section class="">
+        <h2>Our Products</h2>
+        <div class="allProducts">
+
+        </div>
+    </section>
+    
+    <script>
+        let products;
+        fetch('https://fakestoreapi.in/api/products'
+
+    )
+    .then(res=>res.json())
+    .then(data=>{ 
+        products = data.products;
+        console.log(products); 
+        const productWrapper = document.querySelector('.allProducts')
+        
+       for(let i = 0; i < products.length; i++ ){
+        const productDiv = document.createElement('div');
+        productWrapper.append(productDiv)
+        
+        const productImg = document.createElement('img');
+        productImg.setAttribute('src', products[i].image)
+        productDiv.append(productImg)
+
+        const producttitle = document.createElement('h3');
+        producttitle.textContent = products[i].title
+        if(products[i].title.length > 50 ){
+          let sliced =  products[i].title.slice(0, 50)
+          producttitle.textContent =`${sliced} ...`
+          producttitle.onmouseover = function (){
+            producttitle.title = products[i].title
+          }
+        }
+        productDiv.append(producttitle)
+
+        const productPrice = document.createElement('p');
+        productPrice.textContent = `$${products[i].price}`
+        productPrice.classList.add('price')
+        productDiv.append(productPrice)
+
+        const productDiscount = document.createElement('span');
+        productDiscount.textContent = `${products[i].discount}% Off`
+        productDiscount.classList.add('discount')
+        productPrice.append(productDiscount)
+
+        const addCart = document.createElement('button');
+        addCart.textContent = `Order Now`
+        addCart.classList.add('addCart')
+        productDiv.append(addCart)
+
+       }
+    
+    })
+
+       
+        
+    </script>
+</body>
+</html>
